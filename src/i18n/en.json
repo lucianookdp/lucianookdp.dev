@@ -33,10 +33,10 @@
     "index": "01",
     "heading": "Services",
     "subheading": "Four kinds of project, each for a different need.",
-    "intro": "Before talking about technology, it helps to understand what you need to solve. Here is what each service is, when it makes sense and what the project can include.",
+    "intro": "Here is what each service is, when it makes sense, and what the project can include.",
     "chooserHeading": "Which option fits what you need?",
     "chooserMore": "See details",
-    "chooserHelp": "Still not sure? Tell me about your situation and I'll suggest the most suitable path.",
+    "chooserHelp": "Still not sure? Tell me the situation and I'll tell you which service fits.",
     "chooserHelpLink": "Ask for advice",
     "labels": {
       "service": "Service",
@@ -53,7 +53,7 @@
         "title": "Landing page",
         "kicker": "One page focused on your offer",
         "need": "I want to promote a service or a launch, or receive quote requests.",
-        "what": "A single page focused on one offer or one specific goal. All of its content guides visitors to understand the proposal and get in touch.",
+        "what": "One page, for a single offer or a single goal. The copy explains the offer and takes the visitor to the contact.",
         "when": [
           "Presenting a specific service",
           "Promoting a launch, event or campaign",
@@ -77,7 +77,7 @@
         "title": "Business website",
         "kicker": "Your business, your services and your story",
         "need": "I want to present my company, with pages for services, information and contact.",
-        "what": "A website with pages or areas that present the company, its services, useful information and ways to get in touch. It is the company's presence on the internet, organized so that each visitor finds what they are looking for.",
+        "what": "A site with pages or sections for the company, its services, useful information, and ways to get in touch. It is the company's address on the internet, and people can find what they came for.",
         "when": [
           "The company offers more than one service or serves different audiences",
           "Clients keep asking for the same information, such as address, opening hours and how you work",
@@ -101,7 +101,7 @@
         "title": "Web app",
         "kicker": "A tool tailored to your business",
         "need": "I need a tool to record, track and look up information.",
-        "what": "A tool used in the browser to carry out tasks and organize business information. Instead of scattered spreadsheets and messages, the data sits in one place, available to the people who need it.",
+        "what": "A browser tool for doing the work and organizing the business information. What now lives in loose spreadsheets and scattered messages stays in one place, with access for the people who need it.",
         "when": [
           "The team keeps track of information across several spreadsheets or notes",
           "Requests arrive through different channels and get lost",
@@ -115,7 +115,7 @@
           "Reports and data export",
           "Different access levels for each team member"
         ],
-        "practice": "We start with the current process: who takes part, what information moves around and where the difficulties are. From there we define the priority features for a first version. New features can be planned later, in agreed stages.",
+        "practice": "We start with the current process: who takes part, what information moves through, and where the trouble is. From that, we decide what goes into the first version. New features can be planned later, in stages we agree on.",
         "nextStep": "Tell me how the process works today and what gets in the way the most.",
         "cta": "Talk about a web app"
       },
@@ -125,7 +125,7 @@
         "title": "Automations and integrations",
         "kicker": "Connected tools, less manual work",
         "need": "I want to connect tools I already use and cut down repetitive tasks.",
-        "what": "Connections between the tools you already use, so that information moves on its own to where it needs to go. The idea is to reduce repetitive tasks, such as copying data from one place to another or notifying someone by hand.",
+        "what": "Connections between tools you already use. Data you currently copy from one place to another moves on its own, and a notice you currently send by hand goes out automatically.",
         "when": [
           "You copy the same information between systems, spreadsheets or emails",
           "Incoming orders have to be passed on to another person or tool",
@@ -148,7 +148,7 @@
     "index": "02",
     "heading": "Works on every device",
     "subheading": "The content adapts to each visitor's screen.",
-    "body": "Text, images and menus adapt to computers, tablets and phones to make reading and navigation easier.",
+    "body": "Text, images, and menus adjust on desktop, tablet, and phone, so people can read and find their way.",
     "points": [
       {
         "title": "Comfortable reading",
@@ -156,15 +156,15 @@
       },
       {
         "title": "Clear navigation",
-        "description": "Menu and sections organized to take visitors straight to the information."
+        "description": "The menu and the sections take people to the information."
       },
       {
-        "title": "Optimized",
-        "description": "Lightweight pages and optimized images for fast loading."
+        "title": "Loads fast",
+        "description": "Light pages and images that open quickly."
       },
       {
         "title": "Accessible contact",
-        "description": "Contact channels always visible, one tap or click away."
+        "description": "Contact channels stay visible, by tap or click."
       }
     ],
     "labels": {
@@ -184,7 +184,7 @@
     "heading": "How it works",
     "subheading": "From first contact to launch, in six steps.",
     "eyebrow": "Step by step",
-    "intro": "Each step has a clear purpose. You take part in the important decisions and know what comes next.",
+    "intro": "You take part in the important decisions and know what comes next.",
     "pauseAutoplay": "Pause",
     "playAutoplay": "Resume",
     "steps": [
@@ -222,7 +222,7 @@
     "index": "04",
     "heading": "Who builds it",
     "lead": "Nice to meet you, I'm Luciano K. Dal Pai",
-    "body": "I'm a software engineer based in Brazil and I work independently, building websites and web apps for individuals and companies. You talk to me directly at every step, and I'm responsible for the planning, the development and the agreed deliverables.",
+    "body": "I'm a software engineer in Brazil and I work on my own, building websites and web apps for people and companies. You talk to me directly at every step, and I take care of the planning, the development, and what we agreed to deliver.",
     "points": [
       "Direct contact, no middlemen",
       "Scope, price and timeline agreed before work starts"
@@ -233,7 +233,7 @@
     "index": "05",
     "heading": "Contact",
     "title": "Tell me what you need.",
-    "subheading": "Write about your business and what you'd like to solve. We'll talk about the most suitable option and, if it makes sense, I'll prepare a quote.",
+    "subheading": "Write about your business and what you want to solve. We'll talk through what fits and, if it makes sense, I'll prepare a quote.",
     "helpHeading": "To get started, it helps to share:",
     "help": [
       "What your company does and who it serves",

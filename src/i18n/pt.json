@@ -33,10 +33,10 @@
     "index": "01",
     "heading": "Serviços",
     "subheading": "Quatro tipos de projeto, cada um para uma necessidade diferente.",
-    "intro": "Antes de falar em tecnologia, vale entender o que você precisa resolver. Veja o que é cada serviço, quando ele faz sentido e o que pode fazer parte do projeto.",
+    "intro": "Veja o que é cada serviço, quando ele faz sentido e o que pode fazer parte do projeto.",
     "chooserHeading": "Qual opção combina com a sua necessidade?",
     "chooserMore": "Ver detalhes",
-    "chooserHelp": "Ainda em dúvida? Me conte a situação e eu indico o caminho mais adequado.",
+    "chooserHelp": "Ainda em dúvida? Me conte a situação e eu indico qual serviço faz sentido.",
     "chooserHelpLink": "Pedir uma orientação",
     "labels": {
       "service": "Serviço",
@@ -53,7 +53,7 @@
         "title": "Landing page",
         "kicker": "Uma página focada na sua oferta",
         "need": "Quero divulgar um serviço, um lançamento ou receber pedidos de orçamento.",
-        "what": "Uma página única, focada em uma oferta ou em um objetivo específico. Todo o conteúdo conduz o visitante a entender a proposta e a entrar em contato.",
+        "what": "Uma página só, para uma oferta ou um objetivo específico. O texto explica a proposta e leva a pessoa até o contato.",
         "when": [
           "Apresentar um serviço específico",
           "Divulgar um lançamento, evento ou campanha",
@@ -77,7 +77,7 @@
         "title": "Site institucional",
         "kicker": "Sua empresa, seus serviços e sua história",
         "need": "Quero apresentar minha empresa, com páginas para serviços, informações e contato.",
-        "what": "Um site com páginas ou áreas para apresentar a empresa, os serviços, informações úteis e formas de contato. É a presença da empresa na internet, organizada para que cada pessoa encontre o que procura.",
+        "what": "Um site com páginas ou áreas para apresentar a empresa, os serviços, informações úteis e formas de contato. É o endereço da empresa na internet, e quem entra acha o que procura.",
         "when": [
           "A empresa oferece mais de um serviço ou atende públicos diferentes",
           "Clientes pedem sempre as mesmas informações, como endereço, horários e formas de atendimento",
@@ -101,7 +101,7 @@
         "title": "Sistema web",
         "kicker": "Uma ferramenta sob medida para o seu negócio",
         "need": "Preciso de uma ferramenta para cadastrar, acompanhar e consultar informações.",
-        "what": "Uma ferramenta acessada pelo navegador para realizar tarefas e organizar informações do negócio. Em vez de planilhas soltas e mensagens espalhadas, os dados ficam reunidos em um só lugar, com acesso para quem precisa.",
+        "what": "Uma ferramenta no navegador para fazer as tarefas e organizar as informações do negócio. O que hoje está em planilhas soltas e mensagens espalhadas fica num lugar só, com acesso para quem precisa.",
         "when": [
           "A equipe controla informações em várias planilhas ou anotações",
           "Solicitações chegam por canais diferentes e acabam se perdendo",
@@ -115,7 +115,7 @@
           "Relatórios e exportação de dados",
           "Níveis de acesso diferentes para cada pessoa da equipe"
         ],
-        "practice": "Começamos pelo processo atual: quem participa, que informações circulam e onde estão as dificuldades. A partir disso, definimos as funções prioritárias para uma primeira versão. Novas funções podem ser planejadas depois, em etapas combinadas.",
+        "practice": "Começamos pelo processo atual: quem participa, que informações passam e onde estão as dificuldades. Com isso, definimos o que entra na primeira versão. Novas funções podem ser planejadas depois, em etapas combinadas.",
         "nextStep": "Me conte como esse processo funciona hoje e o que mais atrapalha.",
         "cta": "Conversar sobre um sistema web"
       },
@@ -125,7 +125,7 @@
         "title": "Automações e integrações",
         "kicker": "Ferramentas conectadas, menos trabalho manual",
         "need": "Quero conectar ferramentas que já uso e reduzir tarefas repetitivas.",
-        "what": "Conexões entre as ferramentas que você já usa, para que uma informação siga sozinha para onde precisa ir. A ideia é reduzir tarefas repetitivas, como copiar dados de um lugar para outro ou avisar alguém manualmente.",
+        "what": "Conexões entre as ferramentas que você já usa. O dado que hoje você copia de um lugar para o outro passa sozinho, e o aviso que hoje você manda na mão sai automático.",
         "when": [
           "Você copia as mesmas informações entre sistemas, planilhas ou emails",
           "Pedidos recebidos precisam ser repassados para outra pessoa ou ferramenta",
@@ -148,7 +148,7 @@
     "index": "02",
     "heading": "Funciona em todos os dispositivos",
     "subheading": "O conteúdo se adapta à tela de quem acessa.",
-    "body": "Textos, imagens e menus se adaptam ao computador, tablet e celular para facilitar a leitura e a navegação.",
+    "body": "Textos, imagens e menus se ajustam no computador, no tablet e no celular, para a pessoa ler e navegar.",
     "points": [
       {
         "title": "Leitura confortável",
@@ -156,15 +156,15 @@
       },
       {
         "title": "Navegação clara",
-        "description": "Menu e seções organizados para levar o visitante direto à informação."
+        "description": "O menu e as seções levam a pessoa até a informação."
       },
       {
-        "title": "Otimizado",
-        "description": "Páginas leves e imagens otimizadas para carregamento rápido."
+        "title": "Carrega rápido",
+        "description": "Páginas leves e imagens que abrem rápido."
       },
       {
         "title": "Contato acessível",
-        "description": "Canais de contato sempre visíveis, a um toque ou clique de distância."
+        "description": "Canais de contato sempre visíveis, por toque ou clique."
       }
     ],
     "labels": {
@@ -184,7 +184,7 @@
     "heading": "Como funciona",
     "subheading": "Do primeiro contato à publicação, em seis etapas.",
     "eyebrow": "Passo a passo",
-    "intro": "Cada etapa tem um objetivo. Você participa das decisões importantes e sabe o que vem a seguir.",
+    "intro": "Você participa das decisões importantes e sabe o que vem a seguir.",
     "pauseAutoplay": "Pausar",
     "playAutoplay": "Continuar",
     "steps": [
@@ -233,7 +233,7 @@
     "index": "05",
     "heading": "Contato",
     "title": "Me conte o que você precisa.",
-    "subheading": "Escreva sobre o seu negócio e o que você gostaria de resolver. Conversamos sobre a opção mais adequada e, se fizer sentido, preparo um orçamento.",
+    "subheading": "Escreva sobre o seu negócio e o que você quer resolver. Conversamos para ver o que cabe e, se fizer sentido, preparo um orçamento.",
     "helpHeading": "Para começar, ajuda contar:",
     "help": [
       "O que sua empresa faz e para quem",

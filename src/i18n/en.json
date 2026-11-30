@@ -241,6 +241,8 @@
       "Whether you already have a website, domain or tools in use",
       "Whether there is an important date for the project"
     ],
+    "instagramCta": "Message me on Instagram",
+    "preferEmail": "Prefer email?",
     "loadingEmail": "Loading email…",
     "copyEmail": "Copy email",
     "emailCopied": "Email copied!",

@@ -40,18 +40,37 @@ const { dict } = Astro.props;
         </ul>
       </div>
 
-      <div data-reveal data-reveal-delay="120" class="w-full">
-        <ObfuscatedEmail
-          client:visible={{ rootMargin: '400px' }}
-          userPart="engslucianok"
-          domainPart="gmail"
-          tldPart="com"
-          loadingLabel={dict.contact.loadingEmail}
-          copyLabel={dict.contact.copyEmail}
-          copiedLabel={dict.contact.emailCopied}
-          sendLabel={dict.contact.sendEmail}
-          copyErrorLabel={dict.contact.copyError}
-        />
+      <div data-reveal data-reveal-delay="120" class="flex w-full flex-col items-start gap-6">
+        <a
+          href="https://www.instagram.com/lucianookdp.dev/"
+          target="_blank"
+          rel="noopener noreferrer me"
+          class="tap-scale w-fit break-all font-display text-base font-medium tracking-tight text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-8 transition-colors hover:text-[var(--color-accent-text)] min-[400px]:text-xl sm:text-4xl"
+        >
+          @lucianookdp.dev
+        </a>
+        <a href="https://ig.me/m/lucianookdp.dev" target="_blank" rel="noopener noreferrer me" class="btn btn-accent">
+          {dict.contact.instagramCta}
+          <svg class="btn-arrow h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+        <p class="font-sans text-sm text-[var(--color-text-secondary)]">
+          {dict.contact.preferEmail}{' '}
+          <ObfuscatedEmail
+            client:visible={{ rootMargin: '400px' }}
+            variant="subtle"
+            userPart="engslucianok"
+            domainPart="gmail"
+            tldPart="com"
+            loadingLabel={dict.contact.loadingEmail}
+            copyLabel={dict.contact.copyEmail}
+            copiedLabel={dict.contact.emailCopied}
+            sendLabel={dict.contact.sendEmail}
+            copyErrorLabel={dict.contact.copyError}
+          />
+        </p>
       </div>
 
       <div class="flex w-full flex-col gap-3 border-t border-[var(--color-border)] pt-4 font-mono text-[11px] leading-relaxed text-[var(--color-text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:gap-6" data-reveal data-reveal-delay="200">

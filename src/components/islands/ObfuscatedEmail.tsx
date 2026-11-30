@@ -9,9 +9,10 @@ interface Props {
   copiedLabel: string;
   sendLabel: string;
   copyErrorLabel: string;
+  variant?: 'default' | 'subtle';
 }
 
-export default function ObfuscatedEmail({ userPart, domainPart, tldPart, loadingLabel, copyLabel, copiedLabel, sendLabel, copyErrorLabel }: Props) {
+export default function ObfuscatedEmail({ userPart, domainPart, tldPart, loadingLabel, copyLabel, copiedLabel, sendLabel, copyErrorLabel, variant = 'default' }: Props) {
   const [email, setEmail] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
@@ -27,7 +28,22 @@ export default function ObfuscatedEmail({ userPart, domainPart, tldPart, loading
   }, [copied]);
 
   if (!email) {
-    return <span className="font-sans text-lg text-[var(--color-text-secondary)]">{loadingLabel}</span>;
+    return (
+      <span className={variant === 'subtle' ? 'font-sans text-sm text-[var(--color-text-secondary)]' : 'font-sans text-lg text-[var(--color-text-secondary)]'}>
+        {loadingLabel}
+      </span>
+    );
+  }
+
+  if (variant === 'subtle') {
+    return (
+      <a
+        href={`mailto:${email}`}
+        className="break-all font-sans text-sm text-[var(--color-text-secondary)] underline-offset-4 hover:underline"
+      >
+        {email}
+      </a>
+    );
   }
 
   async function handleCopy() {

@@ -76,6 +76,7 @@
     "kind": "webapp",
     "url": "https://cardapio-pizzaria-demo-488.netlify.app/",
     "featured": true,
+    "cropTop": { "desktop": 37, "mobile": 64 },
     "translations": {
       "pt": {
         "title": "Cardápio da pizzaria",

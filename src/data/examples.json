@@ -1,0 +1,98 @@
+[
+  {
+    "id": "casa-do-campo",
+    "kind": "landing",
+    "url": "https://casadocampo-agropecuaria-demo.netlify.app/",
+    "featured": true,
+    "translations": {
+      "pt": {
+        "title": "Casa do Campo",
+        "description": "Modelo de landing page para uma loja agropecuária. Uma página só, com os produtos e o pedido pelo WhatsApp.",
+        "alt": {
+          "desktop": "Print do modelo Casa do Campo no computador: uma página de loja agropecuária com produtos e pedido pelo WhatsApp.",
+          "mobile": "Print do modelo Casa do Campo no celular: a mesma página de loja agropecuária, em tela estreita."
+        }
+      },
+      "en": {
+        "title": "Casa do Campo",
+        "description": "A landing page template for a farm shop. One page, with the products and a WhatsApp order.",
+        "alt": {
+          "desktop": "Desktop screenshot of the Casa do Campo template: a farm-shop page with products and a WhatsApp order.",
+          "mobile": "Phone screenshot of the Casa do Campo template, the same farm-shop page on a narrow screen."
+        }
+      }
+    }
+  },
+  {
+    "id": "vale-firme",
+    "kind": "website",
+    "url": "https://vale-firme-exemplo.netlify.app/",
+    "featured": false,
+    "translations": {
+      "pt": {
+        "title": "Vale Firme",
+        "description": "Modelo de site para uma fábrica de blocos e pavers. Mostra o que sai da fábrica e como pedir a entrega.",
+        "alt": {
+          "desktop": "Print do modelo Vale Firme no computador: site de uma fábrica de blocos e pavers.",
+          "mobile": "Print do modelo Vale Firme no celular: o site da fábrica em tela estreita."
+        }
+      },
+      "en": {
+        "title": "Vale Firme",
+        "description": "A website template for a concrete-block maker. It shows what the factory makes and how to ask for delivery.",
+        "alt": {
+          "desktop": "Desktop screenshot of the Vale Firme template: a website for a concrete-block factory.",
+          "mobile": "Phone screenshot of the Vale Firme template, the factory website on a narrow screen."
+        }
+      }
+    }
+  },
+  {
+    "id": "brasa-da-vila",
+    "kind": "website",
+    "url": "https://brasadavila-demo.netlify.app/",
+    "featured": true,
+    "translations": {
+      "pt": {
+        "title": "Brasa da Vila",
+        "description": "Modelo de site para um restaurante. Tem o prato do dia, o cardápio, encomendas e um pouco da casa.",
+        "alt": {
+          "desktop": "Print do modelo Brasa da Vila no computador: site de restaurante com prato do dia e cardápio.",
+          "mobile": "Print do modelo Brasa da Vila no celular: o site do restaurante em tela estreita."
+        }
+      },
+      "en": {
+        "title": "Brasa da Vila",
+        "description": "A website template for a restaurant. It has the daily dish, the menu, catering, and a short story about the place.",
+        "alt": {
+          "desktop": "Desktop screenshot of the Brasa da Vila template: a restaurant site with the daily dish and the menu.",
+          "mobile": "Phone screenshot of the Brasa da Vila template, the restaurant site on a narrow screen."
+        }
+      }
+    }
+  },
+  {
+    "id": "pizzaria",
+    "kind": "webapp",
+    "url": "https://cardapio-pizzaria-demo-488.netlify.app/",
+    "featured": true,
+    "translations": {
+      "pt": {
+        "title": "Cardápio da pizzaria",
+        "description": "Modelo de sistema web. A pessoa monta a pizza, inclusive meio a meio, e manda o pedido pelo WhatsApp.",
+        "alt": {
+          "desktop": "Print do modelo de cardápio da pizzaria no computador: a tela em que a pessoa monta a pizza.",
+          "mobile": "Print do modelo de cardápio da pizzaria no celular: a mesma tela de montar a pizza, em tela estreita."
+        }
+      },
+      "en": {
+        "title": "Pizzeria menu",
+        "description": "A web app template. Someone builds a pizza, including half and half, and sends the order on WhatsApp.",
+        "alt": {
+          "desktop": "Desktop screenshot of the pizzeria menu template: the screen where someone builds a pizza.",
+          "mobile": "Phone screenshot of the pizzeria menu template, the pizza builder on a narrow screen."
+        }
+      }
+    }
+  }
+]

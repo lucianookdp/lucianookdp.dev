@@ -29,6 +29,8 @@ const navItems = [
 });
 
 const homePath = locale === 'pt' ? '/' : '/en';
+// Five nav items need the wider breakpoint; four fit from md up.
+const wideNav = navItems.length > 4;
 ---
 
 <header class="site-header" id="site-header">
@@ -42,7 +44,7 @@ const homePath = locale === 'pt' ? '/' : '/en';
       <Logo class="h-8 w-auto md:h-9" />
     </a>
 
-    <nav aria-label={dict.nav.primary} class="relative hidden items-center gap-1 font-sans text-sm text-[var(--color-text-secondary)] lg:flex">
+    <nav aria-label={dict.nav.primary} class:list={["relative hidden items-center gap-1 font-sans text-sm text-[var(--color-text-secondary)]", wideNav ? "lg:flex" : "md:flex"]}>
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -70,7 +72,8 @@ const homePath = locale === 'pt' ? '/' : '/en';
       <button
         type="button"
         id="menu-toggle"
-        class="burger tap-scale text-[var(--color-text)] lg:hidden"
+        class:list={["burger tap-scale text-[var(--color-text)]", wideNav ? "lg:hidden" : "md:hidden"]}
+        data-desktop-from={wideNav ? 1024 : 768}
         aria-label={dict.nav.openMenu}
         data-close-label={dict.nav.closeMenu}
         aria-expanded="false"
@@ -297,7 +300,7 @@ const homePath = locale === 'pt' ? '/' : '/en';
         items[event.shiftKey ? items.length - 1 : 0]?.focus();
       }
     }
-    function onMenuResize() { if (menuOpen && window.matchMedia('(min-width: 1024px)').matches) setMenu(false); }
+    function onMenuResize() { if (menuOpen && window.matchMedia(`(min-width: ${menuToggle?.dataset.desktopFrom ?? 1024}px)`).matches) setMenu(false); }
     window.addEventListener('resize', onMenuResize);
     menuToggle?.addEventListener('click', onMenuToggle);
     document.addEventListener('keydown', onMenuKeydown);

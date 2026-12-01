@@ -4,6 +4,7 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import features from './src/data/features.json' with { type: 'json' };
 
 // https://astro.build/config
 export default defineConfig({
@@ -26,6 +27,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
+      filter: (page) => features.showExamples || !/\/(exemplos|en\/examples)\/?$/.test(page),
       i18n: {
         defaultLocale: 'pt',
         locales: { pt: 'pt-BR', en: 'en' }

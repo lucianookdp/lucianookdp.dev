@@ -100,3 +100,7 @@ Preview em `http://127.0.0.1:4321`:
 
 - A escolha dos três destaques não foi confirmada. Se quiser o Vale Firme na home no lugar de outro, é o campo `featured` em `examples.json`.
 - Sem push.
+
+## Ligar e desligar
+
+Os exemplos estão desligados. Para mostrar de novo a seção, o item do menu e a página /exemplos, troque `showExamples` para `true` em `src/data/features.json` e publique.

@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import examplesData from '../data/examples.json';
+import features from '../data/features.json';
 import type { Locale } from '../i18n/utils';
 
 export type ExampleKind = 'landing' | 'website' | 'webapp' | 'automation';
@@ -16,7 +17,8 @@ export interface ExampleEntry {
   }>;
 }
 
-export const examples = examplesData as ExampleEntry[];
+// Set showExamples to true in src/data/features.json to bring the section, nav item and /exemplos back.
+export const examples = features.showExamples ? (examplesData as ExampleEntry[]) : [];
 
 const images = import.meta.glob('../assets/examples/*.png', {
   eager: true,

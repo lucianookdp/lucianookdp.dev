@@ -33,9 +33,10 @@ for (const example of examples) {
       '--no-first-run',
       '--disable-extensions',
       '--force-device-scale-factor=1',
+      '--force-prefers-reduced-motion',
       `--user-data-dir=${profile}`,
       `--window-size=${size.width},${size.height}`,
-      '--virtual-time-budget=12000',
+      '--virtual-time-budget=20000',
       `--screenshot=${file}`,
       example.url
     ];

@@ -34,3 +34,12 @@ export function exampleImage(id: string, size: 'desktop' | 'mobile'): ImageMetad
 export function featuredExamples(limit = 3): ExampleEntry[] {
   return examples.filter((example) => example.featured).slice(0, limit);
 }
+
+export function examplesPagePath(locale: Locale): string {
+  return locale === 'pt' ? '/exemplos' : '/en/examples';
+}
+
+export function isExamplesPage(pathname: string): boolean {
+  const path = pathname.replace(/\/$/, '') || '/';
+  return path === '/exemplos' || path === '/en/examples';
+}

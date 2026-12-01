@@ -1,7 +1,7 @@
 ---
 import SectionHeading from '../ui/SectionHeading.astro';
 import ExampleCard from './ExampleCard.astro';
-import { examples, featuredExamples, type ExampleKind } from '../../lib/examples';
+import { examples, examplesPagePath, featuredExamples, type ExampleKind } from '../../lib/examples';
 import type { Dictionary, Locale } from '../../i18n/utils';
 
 interface Props {
@@ -12,13 +12,11 @@ interface Props {
 }
 
 const { dict, locale, featuredOnly = false, headingAs = 'h2' } = Astro.props;
-const items = featuredOnly ? featuredExamples(3) : examples;
 const kindOrder: ExampleKind[] = ['landing', 'website', 'webapp', 'automation'];
 const kindLabel = (kind: ExampleKind) => dict.services.offerings.find((offering) => offering.kind === kind)?.title ?? kind;
-const groups = kindOrder
-  .map((kind) => ({ kind, label: kindLabel(kind), items: items.filter((example) => example.kind === kind) }))
-  .filter((group) => group.items.length > 0);
-const allHref = locale === 'pt' ? '/exemplos' : '/en/examples';
+const items = featuredOnly
+  ? featuredExamples(3)
+  : kindOrder.flatMap((kind) => examples.filter((example) => example.kind === kind));
 ---
 
 {items.length > 0 && (
@@ -29,27 +27,14 @@ const allHref = locale === 'pt' ? '/exemplos' : '/en/examples';
       heading={dict.examples.heading}
       subheading={dict.examples.subheading}
     />
-    {featuredOnly ? (
-      <div class="example-grid is-featured">
-        {items.map((example) => (
-          <ExampleCard example={example} dict={dict} locale={locale} kindLabel={kindLabel(example.kind)} />
-        ))}
-      </div>
-    ) : (
-      groups.map((group) => (
-        <div class="example-group">
-          <h2 class="example-group-title">{group.label}</h2>
-          <div class="example-grid">
-            {group.items.map((example) => (
-              <ExampleCard example={example} dict={dict} locale={locale} kindLabel={group.label} />
-            ))}
-          </div>
-        </div>
-      ))
-    )}
+    <div class="example-grid">
+      {items.map((example) => (
+        <ExampleCard example={example} dict={dict} locale={locale} kindLabel={kindLabel(example.kind)} />
+      ))}
+    </div>
     {featuredOnly && (
       <p class="example-more" data-reveal>
-        <a class="btn btn-ghost" href={allHref}>{dict.examples.all}</a>
+        <a class="btn btn-ghost" href={examplesPagePath(locale)}>{dict.examples.all}</a>
       </p>
     )}
   </section>
@@ -57,13 +42,11 @@ const allHref = locale === 'pt' ? '/exemplos' : '/en/examples';
 
 <style>
   .example-grid { display: grid; gap: 1.25rem; margin-top: 2rem; }
-  .example-group { margin-top: 2.5rem; }
-  .example-group-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; letter-spacing: -0.03em; }
   .example-more { margin-top: 1.5rem; }
   @media (min-width: 768px) {
     .example-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
-    .example-grid.is-featured { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .example-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 </style>

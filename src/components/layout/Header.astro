@@ -4,7 +4,7 @@ import ThemeToggle from '../islands/ThemeToggle.tsx';
 import CommandPalette from '../islands/CommandPalette.tsx';
 import Logo from '../ui/Logo.astro';
 import type { Dictionary, Locale } from '../../i18n/utils';
-import { examples } from '../../lib/examples';
+import { examples, examplesPagePath, isExamplesPage } from '../../lib/examples';
 
 interface Props {
   dict: Dictionary;
@@ -16,13 +16,17 @@ interface Props {
 const { dict, locale, ptPath, enPath } = Astro.props;
 
 const sectionPrefix = ['/', '/en', '/en/'].includes(Astro.url.pathname) ? '' : (locale === 'pt' ? '/' : '/en');
+const onExamples = isExamplesPage(Astro.url.pathname);
 const navItems = [
   { href: '#services', id: 'services', label: dict.nav.services },
   { href: '#process', id: 'process', label: dict.nav.process },
   ...(examples.length > 0 ? [{ href: '#work', id: 'work', label: dict.nav.work }] : []),
   { href: '#about', id: 'about', label: dict.nav.about },
   { href: '#contact', id: 'contact', label: dict.nav.contact }
-].map(item => ({ ...item, href: `${sectionPrefix}${item.href}` }));
+].map(item => {
+  if (item.id === 'work' && onExamples) return { ...item, href: examplesPagePath(locale), current: true };
+  return { ...item, href: `${sectionPrefix}${item.href}`, current: false };
+});
 
 const homePath = locale === 'pt' ? '/' : '/en';
 ---
@@ -43,6 +47,7 @@ const homePath = locale === 'pt' ? '/' : '/en';
         <a
           href={item.href}
           data-nav-link
+          aria-current={item.current ? 'page' : undefined}
           class="relative rounded-full px-3 py-1.5 transition-colors duration-200 hover:text-[var(--color-text)] aria-[current]:text-[var(--color-text)]"
         >
           {item.label}
@@ -85,7 +90,7 @@ const homePath = locale === 'pt' ? '/' : '/en';
     <p class="eyebrow">{dict.nav.menuHint}</p>
     <nav aria-label={dict.nav.primary} class="flex flex-col gap-2">
       {navItems.map((item, index) => (
-        <a href={item.href} data-menu-link class="menu-link flex items-baseline gap-4" style={`transition-delay: ${120 + index * 60}ms`}>
+        <a href={item.href} data-menu-link aria-current={item.current ? 'page' : undefined} class="menu-link flex items-baseline gap-4 aria-[current]:text-[var(--color-text)]" style={`transition-delay: ${120 + index * 60}ms`}>
           <span class="font-mono text-xs text-[var(--color-accent-text)]">0{index + 1}</span>
           <span>{item.label}</span>
         </a>
@@ -188,9 +193,9 @@ const homePath = locale === 'pt' ? '/' : '/en';
       })
       .filter((el): el is HTMLElement => el !== null);
 
-    function setActive(index: number, animated: boolean) {
+    function setActive(index: number, animated: boolean, current: 'true' | 'page' = 'true') {
       navLinks.forEach((link, i) => {
-        if (i === index) link.setAttribute('aria-current', 'true');
+        if (i === index) link.setAttribute('aria-current', current);
         else link.removeAttribute('aria-current');
       });
       const activeLink = navLinks[index];
@@ -205,7 +210,13 @@ const homePath = locale === 'pt' ? '/' : '/en';
       }
     }
 
-    if (sections.length === navLinks.length && sections.length > 0) {
+    const pageIndex = navLinks.findIndex((link) => link.getAttribute('aria-current') === 'page');
+    if (pageIndex !== -1) {
+      setActive(pageIndex, false, 'page');
+      function onPageResize() { setActive(pageIndex, false, 'page'); }
+      window.addEventListener('resize', onPageResize);
+      cleanups.push(() => window.removeEventListener('resize', onPageResize));
+    } else if (sections.length === navLinks.length && sections.length > 0) {
       const sectionObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {

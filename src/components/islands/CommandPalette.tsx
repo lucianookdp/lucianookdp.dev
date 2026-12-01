@@ -17,7 +17,7 @@ interface Dict {
 
 interface Props {
   dict: Dict;
-  navItems: { id: string; label: string }[];
+  navItems: { id: string; label: string; href?: string; current?: boolean }[];
   currentLocale: 'pt' | 'en';
   ptPath: string;
   enPath: string;

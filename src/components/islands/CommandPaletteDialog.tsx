@@ -20,14 +20,22 @@ export default function CommandPaletteDialog({ dict, navItems, currentLocale, pt
     return () => window.removeEventListener('theme-change', syncTheme);
   }, []);
 
-  function goToSection(id: string) {
+  function goToSection(item: { id: string; href?: string }) {
     onOpenChange(false);
+    const href = item.href ?? `#${item.id}`;
+    if (!href.startsWith('#')) {
+      const here = location.pathname.replace(/\/$/, '') || '/';
+      const there = href.replace(/\/$/, '') || '/';
+      if (here !== there) navigate(href);
+      return;
+    }
+    const id = href.slice(1);
     if (!document.getElementById(id)) {
       const home = currentLocale === 'pt' ? '/' : '/en';
       navigate(`${home}#${id}`);
       return;
     }
-    requestAnimationFrame(() => scrollToTarget(`#${id}`));
+    requestAnimationFrame(() => scrollToTarget(href));
   }
 
   function handleToggleTheme() {
@@ -83,7 +91,7 @@ export default function CommandPaletteDialog({ dict, navItems, currentLocale, pt
 
         <Command.Group heading={dict.groupNavigation} className={groupClass}>
           {navItems.map((item, index) => (
-            <Command.Item key={item.id} onSelect={() => goToSection(item.id)} className={itemClass}>
+            <Command.Item key={item.id} onSelect={() => goToSection(item)} aria-current={item.current ? 'page' : undefined} className={itemClass}>
               <span>{item.label}</span>
               <span className="font-mono text-[10px] text-[var(--color-text-secondary)]">0{index + 1}</span>
             </Command.Item>

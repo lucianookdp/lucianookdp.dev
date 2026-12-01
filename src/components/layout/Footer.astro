@@ -1,6 +1,6 @@
 ---
 import type { Dictionary, Locale } from '../../i18n/utils';
-import { examples } from '../../lib/examples';
+import { examples, examplesPagePath, isExamplesPage } from '../../lib/examples';
 import Logo from '../ui/Logo.astro';
 
 interface Props {
@@ -12,13 +12,17 @@ const { dict, locale } = Astro.props;
 const year = new Date().getFullYear();
 
 const sectionPrefix = ['/', '/en', '/en/'].includes(Astro.url.pathname) ? '' : (locale === 'pt' ? '/' : '/en');
+const onExamples = isExamplesPage(Astro.url.pathname);
 const navItems = [
   { href: '#services', label: dict.nav.services },
   { href: '#process', label: dict.nav.process },
   ...(examples.length > 0 ? [{ href: '#work', label: dict.nav.work }] : []),
   { href: '#about', label: dict.nav.about },
   { href: '#contact', label: dict.nav.contact }
-].map(item => ({ ...item, href: `${sectionPrefix}${item.href}` }));
+].map(item => {
+  if (item.href === '#work' && onExamples) return { ...item, href: examplesPagePath(locale), current: true };
+  return { ...item, href: `${sectionPrefix}${item.href}`, current: false };
+});
 ---
 
 <footer class="relative overflow-hidden border-t border-[var(--color-border)]">
@@ -37,7 +41,7 @@ const navItems = [
         <ul class="mt-3 flex flex-col font-sans text-sm">
           {navItems.map((item) => (
             <li>
-              <a href={item.href} class="inline-block py-1.5 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]">{item.label}</a>
+              <a href={item.href} aria-current={item.current ? 'page' : undefined} class="inline-block py-1.5 text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)] aria-[current]:text-[var(--color-text)]">{item.label}</a>
             </li>
           ))}
         </ul>

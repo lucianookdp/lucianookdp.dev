@@ -23,7 +23,8 @@ export default function CommandPaletteDialog({ dict, navItems, currentLocale, pt
   function goToSection(id: string) {
     onOpenChange(false);
     if (!document.getElementById(id)) {
-      navigate(`${currentLocale === 'pt' ? ptPath : enPath}#${id}`);
+      const home = currentLocale === 'pt' ? '/' : '/en';
+      navigate(`${home}#${id}`);
       return;
     }
     requestAnimationFrame(() => scrollToTarget(`#${id}`));
@@ -121,7 +122,7 @@ export default function CommandPaletteDialog({ dict, navItems, currentLocale, pt
         <kbd className="rounded border border-[var(--color-border-strong)] px-1">↑↓</kbd>
         <kbd className="rounded border border-[var(--color-border-strong)] px-1">↵</kbd>
         <span>·</span>
-        <span>g + v/p/a/c</span>
+        <span>g + v/p/w/a/c</span>
       </div>
     </Command.Dialog>
   );

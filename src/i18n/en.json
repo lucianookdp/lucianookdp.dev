@@ -7,6 +7,7 @@
     "primary": "Main navigation",
     "services": "Services",
     "process": "How it works",
+    "work": "Examples",
     "about": "About",
     "contact": "Contact",
     "skipToContent": "Skip to content",
@@ -219,7 +220,7 @@
     "selectHint": "Tap a step to see the details."
   },
   "about": {
-    "index": "04",
+    "index": "05",
     "heading": "Who builds it",
     "lead": "Nice to meet you, I'm Luciano K. Dal Pai",
     "body": "I'm a software engineer and I work on my own, building websites and web apps for people and companies. You talk to me directly at every step, and I take care of the planning, the development, and what we agreed to deliver.",
@@ -230,7 +231,7 @@
     "linkedin": "See my background on LinkedIn"
   },
   "contact": {
-    "index": "05",
+    "index": "06",
     "heading": "Contact",
     "title": "Tell me what you need.",
     "subheading": "Tell me about the business and what you want to solve. If it makes sense, I'll prepare a quote.",
@@ -249,6 +250,17 @@
     "sendEmail": "Send email",
     "responseTime": "I usually reply within 24 hours",
     "copyError": "Couldn't copy it. You can select the address above or use the Send email button."
+  },
+  "examples": {
+    "index": "04",
+    "heading": "Examples",
+    "subheading": "Live templates, so you can see how a page can turn out. These are not client projects.",
+    "all": "See all examples",
+    "live": "View live example",
+    "newTab": "Opens in a new tab",
+    "badge": "Demo template",
+    "pageTitle": "Demo templates · Luciano K. Dal Pai",
+    "pageDescription": "Landing pages, websites and a demo web app. These are fictional templates, so you can see how a project can look."
   },
   "projects": {
     "index": "",

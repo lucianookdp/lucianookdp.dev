@@ -7,9 +7,10 @@ interface Props {
   subheading?: string;
   id?: string;
   compact?: boolean;
+  as?: 'h1' | 'h2';
 }
 
-const { index, heading, subheading, id, compact = false } = Astro.props;
+const { index, heading, subheading, id, compact = false, as = 'h2' } = Astro.props;
 const headingClass = compact
   ? 'mt-3 font-display text-2xl font-semibold sm:text-3xl lg:text-4xl'
   : 'mt-3 font-display text-3xl font-semibold sm:mt-4 sm:text-5xl lg:text-6xl';
@@ -21,7 +22,7 @@ const headingClass = compact
       <span class="text-[var(--color-accent-text)]">({index})</span>
       <span class="h-px w-8 bg-[var(--color-border-strong)]" aria-hidden="true"></span>
     </p>
-    <RevealText as="h2" class={headingClass} id={id}>
+    <RevealText as={as} class={headingClass} id={id}>
       {heading}
     </RevealText>
   </div>

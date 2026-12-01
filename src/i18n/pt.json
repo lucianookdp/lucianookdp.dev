@@ -7,6 +7,7 @@
     "primary": "Navegação principal",
     "services": "Serviços",
     "process": "Como funciona",
+    "work": "Exemplos",
     "about": "Sobre",
     "contact": "Contato",
     "skipToContent": "Pular para o conteúdo",
@@ -219,7 +220,7 @@
     "selectHint": "Toque em uma etapa para ver os detalhes."
   },
   "about": {
-    "index": "04",
+    "index": "05",
     "heading": "Quem desenvolve",
     "lead": "Prazer, Luciano K. Dal Pai",
     "body": "Sou engenheiro de software e trabalho de forma independente, desenvolvendo sites e sistemas web para pessoas e empresas. Você conversa diretamente comigo em todas as etapas, e eu sou responsável pelo planejamento, pelo desenvolvimento e pelas entregas combinadas.",
@@ -230,7 +231,7 @@
     "linkedin": "Conheça minha trajetória no LinkedIn"
   },
   "contact": {
-    "index": "05",
+    "index": "06",
     "heading": "Contato",
     "title": "Me conte o que você precisa.",
     "subheading": "Fale do seu negócio e do que quer resolver. Se fizer sentido, preparo o orçamento.",
@@ -249,6 +250,17 @@
     "sendEmail": "Enviar email",
     "responseTime": "Costumo responder em até 24h",
     "copyError": "Não foi possível copiar. Você pode selecionar o endereço acima ou usar o botão Enviar email."
+  },
+  "examples": {
+    "index": "04",
+    "heading": "Exemplos",
+    "subheading": "Modelos no ar, para ver como uma página pode ficar. Não são trabalhos de clientes.",
+    "all": "Ver todos os exemplos",
+    "live": "Ver exemplo ao vivo",
+    "newTab": "Abre em uma nova aba",
+    "badge": "Modelo de demonstração",
+    "pageTitle": "Modelos de exemplo · Luciano K. Dal Pai",
+    "pageDescription": "Landing pages, sites e um sistema de demonstração. São modelos fictícios para ver como um projeto pode ficar."
   },
   "projects": {
     "index": "",

@@ -4,6 +4,7 @@ import Hero from '../../components/hero/Hero.astro';
 import Services from '../../components/sections/Services.astro';
 import Devices from '../../components/sections/Devices.astro';
 import Process from '../../components/sections/Process.astro';
+import Examples from '../../components/sections/Examples.astro';
 import About from '../../components/sections/About.astro';
 import Contact from '../../components/sections/Contact.astro';
 import { getDictionary } from '../../i18n/utils';
@@ -17,7 +18,7 @@ const dict = getDictionary(locale);
   <Services dict={dict} />
   <Devices dict={dict} />
   <Process dict={dict} />
-  {/* Future "work examples" section goes here; see docs/HANDOFF-ETAPA-2.md. */}
+  <Examples dict={dict} locale={locale} featuredOnly />
   <About dict={dict} />
   <Contact dict={dict} />
 </BaseLayout>

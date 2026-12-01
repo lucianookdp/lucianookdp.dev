@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Examples from '../../components/sections/Examples.astro';
+import { examples } from '../../lib/examples';
+import { getDictionary } from '../../i18n/utils';
+
+const locale = 'en' as const;
+const dict = getDictionary(locale);
+if (examples.length === 0) {
+  return Astro.redirect('/en');
+}
+---
+
+<BaseLayout
+  locale={locale}
+  ptPath="/exemplos"
+  enPath="/en/examples"
+  title={dict.examples.pageTitle}
+  description={dict.examples.pageDescription}
+>
+  <Examples dict={dict} locale={locale} headingAs="h1" />
+</BaseLayout>

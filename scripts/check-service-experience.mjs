@@ -21,14 +21,15 @@ test('hash navigation cancels inertia, applies one header offset and cleans up',
   const frames=new Map(),calls=[];let next=0;
   const window={...events(),scrollY:1000,matchMedia:()=>({matches:false})};
   const target={getBoundingClientRect:()=>({top:192})};
-  const document={getElementById:()=>target,querySelector:()=>target};
+  const document={...events(),getElementById:()=>target,querySelector:()=>target};
   const api=run('src/lib/lenis.ts',{window,document,location:{hash:'#service-webapp'},
     requestAnimationFrame:fn=>{frames.set(++next,fn);return next;},cancelAnimationFrame:id=>frames.delete(id),
     require:()=>class {raf(){}destroy(){}scrollTo(top,options){calls.push({top,options});}}
   });
   api.initLenis();
+  assert.equal(document.listeners.get('click').size,1);
   const pending=[...frames.values()];frames.clear();pending.forEach(fn=>fn(0));
   assert.equal(calls[0].top,1192);assert.equal(calls[0].options.offset,-96);assert.equal(calls[0].options.immediate,true);
   api.scrollToTarget(2000,{offset:0});assert.equal(calls[1].top,2000);assert.equal(calls[1].options.offset,0);
-  api.destroyLenis();assert.equal(frames.size,0);assert.equal(window.listeners.get('hashchange').size,0);
+  api.destroyLenis();assert.equal(frames.size,0);assert.equal(window.listeners.get('hashchange').size,0);assert.equal(document.listeners.get('click').size,0);
 });

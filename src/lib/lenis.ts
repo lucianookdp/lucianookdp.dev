@@ -17,6 +17,26 @@ function alignHash(): void {
   });
 }
 
+// Same-page #links are handled here alone. Astro's ClientRouter would jump
+// natively and Lenis' own anchor handling would then animate from a stale
+// position back to the top (seen on "Como funciona" and "Contato").
+function onAnchorClick(event: MouseEvent): void {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+  // the mobile menu closes itself first and scrolls on its own
+  if (!link || link.hasAttribute('data-menu-link') || (link.target && link.target !== '_self')) return;
+  const url = new URL(link.href, location.href);
+  if (!url.hash || url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+  const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+  if (!target) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (location.hash !== url.hash) history.replaceState(history.state, '', url.hash);
+  scrollToTarget(target);
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
+
 export const HEADER_OFFSET = -96;
 
 export function getLenis(): Lenis | null {
@@ -25,13 +45,12 @@ export function getLenis(): Lenis | null {
 
 export function initLenis(): void {
   destroyLenis();
+  document.addEventListener('click', onAnchorClick, true);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   lenis = new Lenis({
     lerp: 0.09,
-    smoothWheel: true,
-    // Lenis already honors the target's scroll-margin-top for anchor clicks.
-    anchors: { offset: 0, duration: 1.4 }
+    smoothWheel: true
   });
 
   const raf = (time: number) => {
@@ -49,6 +68,7 @@ export function destroyLenis(): void {
   cancelAnimationFrame(rafId);
   cancelAnimationFrame(hashFrame);
   window.removeEventListener('hashchange', alignHash);
+  document.removeEventListener('click', onAnchorClick, true);
   lenis?.destroy();
   lenis = null;
 }

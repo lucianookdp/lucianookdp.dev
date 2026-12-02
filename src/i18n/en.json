@@ -234,13 +234,13 @@
     "index": "06",
     "heading": "Contact",
     "title": "Tell me what you need.",
-    "subheading": "Tell me about the business and what you want to solve. If it makes sense, I'll prepare a quote.",
-    "helpHeading": "To get started, it helps to share:",
+    "subheading": "Tell me what you need. I'll reply with a proposal and a quote.",
+    "helpHeading": "It helps to share:",
     "help": [
-      "What your company does and who it serves",
-      "What you need to solve or promote",
-      "Whether you already have a website, domain or tools in use",
-      "Whether there is an important date for the project"
+      "What your company does",
+      "What you need",
+      "Whether you have a website",
+      "Whether there's a deadline"
     ],
     "instagramCta": "Message me on Instagram",
     "preferEmail": "Prefer email?",

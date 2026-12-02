@@ -21,12 +21,12 @@ const headline = dict.hero.headline.join(' ');
   <div class="aurora" aria-hidden="true"><span class="aurora-blob"></span></div>
   <div class="grid-bg" aria-hidden="true"></div>
 
-  <div id="hero-scene" class="absolute inset-0 pointer-events-none" data-name={displayName} data-role={dict.hero.role}>
+  <div id="hero-scene" class="absolute inset-x-0 top-0 h-[100svh] pointer-events-none lg:inset-0 lg:h-auto" data-name={displayName} data-role={dict.hero.role}>
     <canvas id="hero-canvas" class="hero-canvas block h-full w-full" role="img" aria-label={dict.hero.sceneLabel} aria-hidden="true"></canvas>
     <img id="hero-fallback" class="hero-fallback is-ready" src={poster} alt={dict.hero.sceneLabel} width="1260" height="1026" decoding="async" fetchpriority="high" />
   </div>
 
-  <div id="hero-content" class="container-site relative z-10 pb-12 pt-[46svh] sm:pb-16 sm:pt-[40svh] lg:pb-20 lg:pt-40">
+  <div id="hero-content" class="container-site relative z-10 pb-12 pt-[52svh] sm:pb-16 sm:pt-[40svh] lg:pb-20 lg:pt-40">
     <div class="lg:max-w-[64%]">
       <p class="hero-entrance eyebrow mb-4 text-[var(--color-accent-text)]">{dict.hero.role}</p>
 

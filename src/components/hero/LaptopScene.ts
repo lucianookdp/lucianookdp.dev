@@ -398,7 +398,7 @@ export function createLaptopScene(container: HTMLElement, canvas: HTMLCanvasElem
       target.scale = Math.min(.85, halfViewWidth / 5.2);
     } else {
       target.x = 0;
-      target.y = width < 640 ? 0.85 : 0.55;
+      target.y = width < 640 ? 0.95 : 0.55;
       target.scale = width < 640 ? 0.5 : 0.66;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, width < 769 ? 1.5 : 2));

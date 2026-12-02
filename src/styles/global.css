@@ -186,11 +186,14 @@
     margin-inline: auto;
     width: 100%;
     max-width: 80rem;
-    padding-inline: 1.5rem;
+    /* viewport-fit=cover: keep text clear of the iPhone notch in landscape */
+    padding-left: max(1.5rem, env(safe-area-inset-left));
+    padding-right: max(1.5rem, env(safe-area-inset-right));
   }
   @media (min-width: 640px) {
     .container-site {
-      padding-inline: 2rem;
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
     }
   }
 
@@ -297,6 +300,19 @@
 }
 .tap-scale:active {
   transform: scale(0.94);
+}
+/* Apple's 44px touch target for the small header controls, without changing their size */
+@media (pointer: coarse) {
+  .tap-scale { position: relative; }
+  .tap-scale::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -427,6 +443,8 @@
   opacity: 1;
 }
 .btn { min-height:44px; }
+/* long labels may wrap instead of leaving the card on 320px phones */
+.btn-wrap { max-width:100%; white-space:normal; text-align:center; line-height:1.25; }
 .hero-fallback {
   position: absolute;
   left: 50%;
@@ -569,7 +587,7 @@
   inset-inline: 0;
   top: 0;
   z-index: 50;
-  padding: 1rem 1rem 0;
+  padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
   pointer-events: none;
 }
 .site-header-inner {
@@ -616,7 +634,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 1.5rem;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
   background: var(--color-bg);
   clip-path: circle(0% at calc(100% - 2.5rem) 2.5rem);
   transition: clip-path 700ms var(--ease-in-out-quart);

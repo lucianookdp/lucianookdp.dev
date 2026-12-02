@@ -234,13 +234,13 @@
     "index": "06",
     "heading": "Contato",
     "title": "Me conte o que você precisa.",
-    "subheading": "Fale do seu negócio e do que quer resolver. Se fizer sentido, preparo o orçamento.",
-    "helpHeading": "Para começar, ajuda contar:",
+    "subheading": "Me conte o que você precisa. Eu respondo com uma proposta e o orçamento.",
+    "helpHeading": "Ajuda se você contar:",
     "help": [
-      "O que sua empresa faz e para quem",
-      "O que você precisa resolver ou divulgar",
-      "Se já tem site, domínio ou ferramentas em uso",
-      "Se existe uma data importante para o projeto"
+      "O que sua empresa faz",
+      "O que você precisa",
+      "Se já tem site",
+      "Se tem prazo"
     ],
     "instagramCta": "Mandar mensagem no Instagram",
     "preferEmail": "Prefere email?",

@@ -822,3 +822,17 @@ html:not(.dark) .btn-accent:hover {
   background: #0e6035;
   filter: none;
 }
+
+/* celular: elementos alinhados e do mesmo tamanho */
+@media (max-width: 639px) {
+  .hero-mark { justify-content: center; padding: 15svh 0 0; }
+  .service-cta, .svc-help .btn, .contact-card .contact-row .btn { width: 100%; white-space: normal; text-align: center; line-height: 1.25; }
+  .svc-help { justify-items: stretch; }
+  .contact-card { padding: 1rem; gap: 1.5rem; }
+  .contact-card .contact-row { padding: 1rem; justify-items: stretch; }
+  .contact-card .contact-handle { justify-self: start; }
+  .svc-tabs { grid-auto-rows: 1fr; }
+  .contact-email a { min-height: 44px; }
+  .contact-card .contact-row .btn { padding-inline: 1rem; }
+  .contact-card .contact-row .btn .btn-arrow { display: none; }
+}

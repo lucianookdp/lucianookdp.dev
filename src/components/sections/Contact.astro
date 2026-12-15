@@ -11,53 +11,42 @@ const { dict } = Astro.props;
 ---
 
 <section id="contact" class="container-site scroll-mt-24 py-16 sm:py-24 lg:py-32">
-  <div class="card relative overflow-hidden px-5 py-12 sm:px-12 sm:py-24 lg:px-20">
+  <div class="card contact-card relative overflow-hidden">
     <div class="aurora" aria-hidden="true"><span class="aurora-blob"></span></div>
     <div class="grid-bg" aria-hidden="true"></div>
 
-    <div class="relative flex flex-col items-start gap-6 sm:gap-8">
-      <p class="eyebrow flex items-center gap-3" data-reveal>
-        <span class="text-[var(--color-accent-text)]">({dict.contact.index})</span>
-        <span class="h-px w-8 bg-[var(--color-border-strong)]" aria-hidden="true"></span>
-        <span>{dict.contact.heading}</span>
-      </p>
-
-      <RevealText as="h2" class="max-w-4xl font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+    <div class="contact-main" data-reveal>
+      <RevealText as="h2" class="font-display text-3xl font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
         {dict.contact.title}
       </RevealText>
-
-      <p class="max-w-2xl font-sans text-base text-[var(--color-text-secondary)] sm:text-lg" data-reveal>{dict.contact.subheading}</p>
-
-      <div class="w-full max-w-3xl" data-reveal data-reveal-delay="60">
-        <p class="eyebrow">{dict.contact.helpHeading}</p>
-        <ul class="mt-3 grid gap-2 font-sans text-sm text-[var(--color-text)] sm:grid-cols-2 sm:gap-x-6 sm:text-base">
-          {dict.contact.help.map((item) => (
-            <li class="flex items-start gap-2.5">
-              <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent-text)]" aria-hidden="true"></span>
+      <p class="contact-sub">{dict.contact.subheading}</p>
+      <div class="contact-help">
+        <p>{dict.contact.helpHeading}</p>
+        <ul>
+          {dict.contact.help.map((item, i) => (
+            <li>
+              <span class="contact-check" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+              </span>
               <span>{item}</span>
             </li>
           ))}
         </ul>
       </div>
+    </div>
 
-      <div data-reveal data-reveal-delay="120" class="flex w-full flex-col items-start gap-6">
-        <a
-          href="https://www.instagram.com/lucianookdp.dev/"
-          target="_blank"
-          rel="noopener noreferrer me"
-          class="tap-scale w-fit break-all font-display text-base font-medium tracking-tight text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-8 transition-colors hover:text-[var(--color-accent-text)] min-[400px]:text-xl sm:text-4xl"
-        >
-          @lucianookdp.dev
-        </a>
+    <div class="contact-panel" data-reveal data-reveal-delay="120">
+      <div class="contact-row">
+        <span class="contact-label">Instagram</span>
+        <a href="https://www.instagram.com/lucianookdp.dev/" target="_blank" rel="noopener noreferrer me" class="contact-handle">@lucianookdp.dev</a>
         <a href="https://www.instagram.com/lucianookdp.dev/" target="_blank" rel="noopener noreferrer me" class="btn btn-accent btn-wrap">
           {dict.contact.instagramCta}
-          <svg class="btn-arrow h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m13 6 6 6-6 6" />
-          </svg>
+          <svg class="btn-arrow h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
         </a>
-        <p class="font-sans text-sm text-[var(--color-text-secondary)]">
-          {dict.contact.preferEmail}{' '}
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">{dict.contact.emailLabel}</span>
+        <p class="contact-email">
           <ObfuscatedEmail
             client:visible={{ rootMargin: '400px' }}
             variant="subtle"
@@ -72,21 +61,38 @@ const { dict } = Astro.props;
           />
         </p>
       </div>
-
-      <div class="flex w-full flex-col gap-3 border-t border-[var(--color-border)] pt-4 font-mono text-[11px] leading-relaxed text-[var(--color-text-secondary)] sm:flex-row sm:items-center sm:justify-between sm:gap-6" data-reveal data-reveal-delay="200">
-        <p class="flex items-center gap-2">
-          <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center" aria-hidden="true">
-            <span class="availability-dot h-1.5 w-1.5 rounded-full bg-[var(--color-accent-2-glow)]"></span>
-          </span>
+      <div class="contact-meta">
+        <p>
+          <span class="flex h-3.5 w-3.5 shrink-0 items-center justify-center" aria-hidden="true"><span class="availability-dot h-1.5 w-1.5 rounded-full bg-[var(--color-accent-2-glow)]"></span></span>
           <span>{dict.contact.responseTime}</span>
         </p>
-        <p class="flex items-center gap-2">
-          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
-          </svg>
+        <p>
+          <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
           <span>{dict.hero.localTime}: <span data-local-time class="tabular-nums text-[var(--color-text)]">--:--</span></span>
         </p>
       </div>
     </div>
   </div>
 </section>
+<style is:global>
+.contact-card{display:grid;gap:2rem;padding:1.5rem}
+.contact-main,.contact-panel{position:relative;min-width:0}
+.contact-sub{margin-top:1rem;max-width:42ch;font-size:1.05rem;line-height:1.6;color:var(--color-text-secondary)}
+.contact-help{margin-top:2rem}.contact-help>p{font-size:.85rem;font-weight:600}
+.contact-help ul{display:grid;gap:.7rem;margin-top:.9rem;list-style:none;padding:0}
+.contact-help li{display:flex;align-items:center;gap:.75rem;font-size:.95rem}
+.contact-check{display:grid;place-items:center;flex:none;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--color-accent-soft);color:var(--color-accent-text)}
+.contact-check svg{width:.9rem;height:.9rem}
+.contact-panel{display:grid;align-content:start;border:1px solid var(--color-border-strong);border-radius:1.25rem;background:var(--color-bg);overflow:hidden}
+.contact-row{display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border-bottom:1px solid var(--color-border)}
+.contact-label{font:500 .72rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary)}
+.contact-handle{font:600 clamp(1.3rem,4vw,1.9rem)/1.2 var(--font-display);letter-spacing:-.03em;word-break:break-all;text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:2px;text-underline-offset:6px;transition:color .3s}
+.contact-handle:hover{color:var(--color-accent-text)}
+.contact-email{margin:0;font-size:.95rem}.contact-email a{display:inline-flex;align-items:center;min-height:44px}
+.contact-meta{display:grid;gap:.6rem;padding:1rem 1.25rem;background:var(--color-bg-subtle);font:11px/1.5 var(--font-mono);color:var(--color-text-secondary)}
+.contact-meta p{display:flex;align-items:center;gap:.5rem;margin:0}
+@media(min-width:900px){
+  .contact-card{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:3rem;padding:3.5rem;align-items:center}
+  .contact-row{padding:1.5rem}
+}
+</style>

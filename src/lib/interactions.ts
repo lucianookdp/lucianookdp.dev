@@ -251,7 +251,6 @@ export function splitChars(el: HTMLElement): HTMLElement[] {
   if (el.dataset.split === 'true') return Array.from(el.querySelectorAll<HTMLElement>('.char'));
   el.dataset.split = 'true';
   const text = el.textContent ?? '';
-  el.setAttribute('aria-label', text.trim());
   el.textContent = '';
   const chars: HTMLElement[] = [];
   text.split(/(\s+)/).forEach((token) => {

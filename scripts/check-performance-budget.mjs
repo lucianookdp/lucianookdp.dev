@@ -7,7 +7,7 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const KiB = 1024;
 
 // Asset sizes, not Lighthouse scores. Keep headroom small enough to catch regressions.
-// Initial JS excludes dynamic imports, including the deferred Three.js scene.
+// Initial JS excludes dynamic imports.
 export const budgets = {
   totalJavaScript: { raw: 1200 * KiB, gzip: 360 * KiB },
   initialJavaScript: { raw: 360 * KiB, gzip: 120 * KiB },

@@ -27,8 +27,7 @@
     "ctaServices": "Explore the services",
     "ctaContact": "Talk about my project",
     "location": "Brazil · GMT-3",
-    "localTime": "Local time",
-    "sceneLabel": "3D laptop showing a preview of this site"
+    "localTime": "Local time"
   },
   "services": {
     "index": "01",
@@ -234,7 +233,7 @@
     "index": "06",
     "heading": "Contact",
     "title": "Tell me what you need.",
-    "subheading": "Tell me what you need. I'll reply with a proposal and a quote.",
+    "subheading": "I'll reply with a proposal and a quote.",
     "helpHeading": "It helps to share:",
     "help": [
       "What your company does",
@@ -249,6 +248,7 @@
     "emailCopied": "Email copied!",
     "sendEmail": "Send email",
     "responseTime": "I usually reply within 24 hours",
+    "emailLabel": "Email",
     "copyError": "Couldn't copy it. You can select the address above or use the Send email button."
   },
   "examples": {

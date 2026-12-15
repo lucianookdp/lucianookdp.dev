@@ -1,5 +1,6 @@
 ---
 import type { Dictionary, Locale } from '../../i18n/utils';
+import brand from '../../data/brand.json';
 
 interface Props {
   dict: Dictionary;
@@ -8,9 +9,6 @@ interface Props {
 }
 
 const { dict, locale, displayName } = Astro.props;
-// Still render of the 3D laptop (same scene, reduced motion), one per language.
-const poster = locale === 'en' ? '/media/laptop-poster-en.webp' : '/media/laptop-poster.webp';
-
 // The offer is the headline: the first line rises letter by letter, the
 // second carries the brand gradient. The name stays as the eyebrow above it.
 const [headlineTop, headlineBottom] = dict.hero.headline;
@@ -21,9 +19,11 @@ const headline = dict.hero.headline.join(' ');
   <div class="aurora" aria-hidden="true"><span class="aurora-blob"></span></div>
   <div class="grid-bg" aria-hidden="true"></div>
 
-  <div id="hero-scene" class="absolute inset-x-0 top-0 h-[100svh] pointer-events-none lg:inset-0 lg:h-auto" data-name={displayName} data-role={dict.hero.role}>
-    <canvas id="hero-canvas" class="hero-canvas block h-full w-full" role="img" aria-label={dict.hero.sceneLabel} aria-hidden="true"></canvas>
-    <img id="hero-fallback" class="hero-fallback is-ready" src={poster} alt={dict.hero.sceneLabel} width="1260" height="1026" decoding="async" fetchpriority="high" />
+  <div id="hero-mark" class="hero-mark" aria-hidden="true">
+    <span class="hero-mark-halo"></span>
+    <svg viewBox={`0 0 ${brand.symbol.width} ${brand.symbol.height}`} class="hero-mark-svg" focusable="false">
+      {brand.symbol.paths.map((d, i) => <path d={d} style={`--i:${i}`} />)}
+    </svg>
   </div>
 
   <div id="hero-content" class="container-site relative z-10 pb-12 pt-[52svh] sm:pb-16 sm:pt-[40svh] lg:pb-20 lg:pt-40">
@@ -62,134 +62,28 @@ const headline = dict.hero.headline.join(' ');
 <script>
   import { animate, scroll, stagger } from 'motion';
   import { splitChars } from '../../lib/interactions';
-  import type { LaptopSceneHandle } from './LaptopScene';
 
-  let sceneObserver: IntersectionObserver | null = null;
   let stopScrollEffect: (() => void) | undefined;
-  let scene: { container: HTMLElement; handle: LaptopSceneHandle } | null = null;
-  let cancelSceneStart: (() => void) | undefined;
-  let sceneGeneration = 0;
-  const hasScene = (container: HTMLElement) => scene?.container === container;
-
-  // Let HTML, fonts and the lightweight poster paint before compiling WebGL.
-  // Every callback is cancellable during Astro navigation or when scrolled away.
-  function afterFirstPaint(callback: () => void): () => void {
-    let cancelled = false;
-    let frame = 0;
-    let idle: number | undefined;
-    let timer: number | undefined;
-    const run = () => { if (!cancelled) callback(); };
-    const onLoad = () => {
-      frame = requestAnimationFrame(() => {
-        frame = requestAnimationFrame(() => {
-          if (cancelled) return;
-          if (typeof window.requestIdleCallback === 'function') idle = window.requestIdleCallback(run, { timeout: 1500 });
-          else timer = window.setTimeout(run, 100);
-        });
-      });
-    };
-    if (document.readyState === 'complete') onLoad();
-    else window.addEventListener('load', onLoad, { once: true });
-    return () => {
-      cancelled = true;
-      window.removeEventListener('load', onLoad);
-      cancelAnimationFrame(frame);
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-      if (timer !== undefined) window.clearTimeout(timer);
-    };
-  }
-
-  // Reduced motion, data saving, very low memory and 2G connections use the
-  // still image. Thresholds stay low on purpose: deviceMemory rounds down
-  // (a 3 GB phone reports 2) and Android often reports "3g" on usable 4G.
-  // The same fallback is used if the browser cannot create a WebGL context.
-  function prefersStill(): boolean {
-    const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean; effectiveType?: string } };
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches || (nav.deviceMemory !== undefined && nav.deviceMemory < 2) || nav.connection?.saveData === true || ['slow-2g', '2g'].includes(nav.connection?.effectiveType ?? '');
-  }
-
-  function showFallback(container: HTMLElement, canvas: HTMLCanvasElement) {
-    const img = container.querySelector<HTMLImageElement>('#hero-fallback');
-    if (!img) return;
-    container.classList.remove('is-live');
-    canvas.hidden = true;
-    canvas.setAttribute('aria-hidden', 'true');
-    img.hidden = false;
-    img.removeAttribute('aria-hidden');
-    requestAnimationFrame(() => img.classList.add('is-ready'));
-  }
-
-  async function mountScene(container: HTMLElement, canvas: HTMLCanvasElement, generation: number) {
-    if (scene && scene.container === container) return;
-    scene?.handle.dispose();
-    scene = null;
-    if (prefersStill()) {
-      showFallback(container, canvas);
-      return;
-    }
-    // Three.js is only pulled in here, as its own chunk, once the hero exists.
-    let handle: LaptopSceneHandle | null = null;
-    try {
-      const { createLaptopScene } = await import('./LaptopScene');
-      if (!container.isConnected || generation !== sceneGeneration) return;
-      if (hasScene(container)) return;
-      if (document.visibilityState === 'hidden' || container.getBoundingClientRect().bottom <= 0) return;
-      handle = createLaptopScene(container, canvas, {
-        name: container.dataset.name ?? 'Luciano K. Dal Pai',
-        role: container.dataset.role ?? ''
-      });
-    } catch {
-      handle = null;
-    }
-    if (handle) {
-      scene = { container, handle };
-      canvas.hidden = false;
-      container.classList.add('is-live');
-      canvas.removeAttribute('aria-hidden');
-      container.querySelector('#hero-fallback')?.setAttribute('aria-hidden', 'true');
-    }
-    else showFallback(container, canvas);
-  }
+  let pointerCleanup: (() => void) | undefined;
 
   function initHero() {
-    cancelSceneStart?.();
-    const generation = ++sceneGeneration;
+    pointerCleanup?.();
     stopScrollEffect?.();
     stopScrollEffect = undefined;
 
     const heroSection = document.getElementById('hero');
     const heroContent = document.getElementById('hero-content');
-    const sceneContainer = document.getElementById('hero-scene');
-    const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
-    if (!heroSection || !heroContent) {
-      scene?.handle.dispose();
-      scene = null;
-      return;
-    }
+    const mark = document.getElementById('hero-mark');
+    if (!heroSection || !heroContent) return;
 
-    sceneObserver?.disconnect();
-    if (sceneContainer && canvas) {
-      if (prefersStill()) showFallback(sceneContainer, canvas);
-      else {
-        let visible = false;
-        let cancelScheduled: (() => void) | undefined;
-        const schedule = () => {
-          cancelScheduled?.();
-          if (!visible || document.visibilityState === 'hidden' || scene?.container === sceneContainer) return;
-          cancelScheduled = afterFirstPaint(() => { void mountScene(sceneContainer, canvas, generation); });
-        };
-        sceneObserver = new IntersectionObserver(([entry]) => {
-          visible = entry.isIntersecting;
-          if (!visible && scene?.container === sceneContainer) { scene.handle.dispose(); scene = null; sceneContainer.classList.remove('is-live'); }
-          schedule();
-        });
-        sceneObserver.observe(sceneContainer);
-        document.addEventListener('visibilitychange', schedule);
-        cancelSceneStart = () => {
-          cancelScheduled?.();
-          document.removeEventListener('visibilitychange', schedule);
-        };
-      }
+    // The glow follows the pointer on devices that have one.
+    if (mark && window.matchMedia('(pointer: fine)').matches) {
+      const move = (e: PointerEvent) => {
+        mark.style.setProperty('--px', String((e.clientX / innerWidth) * 2 - 1));
+        mark.style.setProperty('--py', String((e.clientY / innerHeight) * 2 - 1));
+      };
+      window.addEventListener('pointermove', move, { passive: true });
+      pointerCleanup = () => window.removeEventListener('pointermove', move);
     }
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -235,17 +129,8 @@ const headline = dict.hero.headline.join(' ');
   }
 
   document.addEventListener('astro:page-load', initHero);
-  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => {
-    scene?.handle.dispose();
-    scene = null;
-    initHero();
-  });
   document.addEventListener('astro:before-swap', () => {
-    ++sceneGeneration;
-    cancelSceneStart?.();
-    sceneObserver?.disconnect();
+    pointerCleanup?.();
     stopScrollEffect?.();
-    scene?.handle.dispose();
-    scene = null;
   });
 </script>

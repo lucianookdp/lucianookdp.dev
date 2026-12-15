@@ -27,8 +27,7 @@
     "ctaServices": "Conhecer os serviços",
     "ctaContact": "Conversar sobre meu projeto",
     "location": "Brasil · GMT-3",
-    "localTime": "Horário local",
-    "sceneLabel": "Notebook em 3D exibindo uma prévia deste site"
+    "localTime": "Horário local"
   },
   "services": {
     "index": "01",
@@ -234,7 +233,7 @@
     "index": "06",
     "heading": "Contato",
     "title": "Me conte o que você precisa.",
-    "subheading": "Me conte o que você precisa. Eu respondo com uma proposta e o orçamento.",
+    "subheading": "Eu respondo com uma proposta e o orçamento.",
     "helpHeading": "Ajuda se você contar:",
     "help": [
       "O que sua empresa faz",
@@ -249,6 +248,7 @@
     "emailCopied": "Email copiado!",
     "sendEmail": "Enviar email",
     "responseTime": "Costumo responder em até 24h",
+    "emailLabel": "E-mail",
     "copyError": "Não foi possível copiar. Você pode selecionar o endereço acima ou usar o botão Enviar email."
   },
   "examples": {

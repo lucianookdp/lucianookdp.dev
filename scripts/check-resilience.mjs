@@ -139,116 +139,6 @@ test('mobile menu keeps keyboard focus inside and restores inert state on Escape
   assert.equal(fixture.document.activeElement, fixture.toggle);
 });
 
-function heroFixture({ reduced = false, memory, connection, failImport = false, noWebGL = false } = {}) {
-  const env = environment();
-  const poster = env.element();
-  const canvas = env.element();
-  const container = env.element();
-  container.querySelector = () => poster;
-  let imports = 0;
-  let scenes = 0;
-  env.window.matchMedia = () => ({ ...eventTarget(), matches: reduced });
-  const module = execute(astroScript('src/components/hero/Hero.astro'), {
-    ...env, navigator: { deviceMemory: memory, connection },
-    require(specifier) {
-      if (specifier !== './LaptopScene') return {};
-      imports++;
-      if (failImport) throw new Error('Failed to fetch dynamically imported module');
-      return { createLaptopScene() { scenes++; return noWebGL ? null : { dispose() {} }; } };
-    }
-  }, 'globalThis.qa = { mountScene, prefersStill, afterFirstPaint, invalidate: () => ++sceneGeneration };');
-  return { ...env, module, poster, canvas, container, counts: () => ({ imports, scenes }) };
-}
-for (const [name, policy] of [
-  ['reduced motion', { reduced: true }], ['save data', { connection: { saveData: true } }],
-  ['1 GB device', { memory: 1 }], ['2G connection', { connection: { effectiveType: '2g' } }]
-]) test(`3D policy: ${name} uses the poster without importing Three.js`, async () => {
-  const fixture = heroFixture(policy);
-  await fixture.module.mountScene(fixture.container, fixture.canvas, 0);
-  assert.equal(fixture.counts().imports, 0);
-  assert.equal(fixture.canvas.hidden, true);
-  assert.equal(fixture.poster.hidden, false);
-  assert.equal(fixture.canvas.getAttribute('aria-hidden'), 'true');
-});
-// Common mid-range phones report 2 GB (deviceMemory rounds down) or "3g";
-// they must still get the 3D laptop.
-for (const [name, policy] of [['2 GB phone', { memory: 2 }], ['3G-rated connection', { connection: { effectiveType: '3g' } }]]) {
-  test(`3D policy: ${name} still loads the 3D scene`, async () => {
-    const fixture = heroFixture(policy);
-    await fixture.module.mountScene(fixture.container, fixture.canvas, 0);
-    assert.equal(fixture.counts().imports, 1);
-    assert.equal(fixture.counts().scenes, 1);
-    assert.equal(fixture.container.classList.contains('is-live'), true);
-  });
-}
-for (const [name, policy] of [['download failure', { failImport: true }], ['WebGL unavailable', { noWebGL: true }]]) {
-  test(`3D ${name} keeps an accessible poster`, async () => {
-    const fixture = heroFixture(policy);
-    await fixture.module.mountScene(fixture.container, fixture.canvas, 0);
-    assert.equal(fixture.poster.hidden, false);
-    assert.equal(fixture.poster.getAttribute('aria-hidden'), null);
-    assert.equal(fixture.canvas.hidden, true);
-    assert.equal(fixture.container.classList.contains('is-live'), false);
-  });
-}
-test('navigation while the scene module loads cannot mount into the replaced page', async () => {
-  const fixture = heroFixture();
-  const mounting = fixture.module.mountScene(fixture.container, fixture.canvas, 0);
-  fixture.module.invalidate();
-  await mounting;
-  assert.equal(fixture.counts().scenes, 0);
-});
-test('hidden tab does not initialize WebGL', async () => {
-  const fixture = heroFixture();
-  fixture.document.visibilityState = 'hidden';
-  await fixture.module.mountScene(fixture.container, fixture.canvas, 0);
-  assert.equal(fixture.counts().scenes, 0);
-});
-test('3D scheduling waits for load, two paints and idle time', () => {
-  const fixture = heroFixture();
-  fixture.document.readyState = 'loading';
-  let calls = 0;
-  fixture.module.afterFirstPaint(() => calls++);
-  assert.equal(fixture.frames.size, 0);
-  fixture.window.dispatchEvent({ type: 'load' });
-  fixture.flush(fixture.frames);
-  assert.equal(calls, 0);
-  fixture.flush(fixture.frames);
-  assert.equal(calls, 0);
-  fixture.flush(fixture.idle);
-  assert.equal(calls, 1);
-});
-test('leaving the hero cancels scheduled WebGL startup', () => {
-  const fixture = heroFixture();
-  let calls = 0;
-  const cancel = fixture.module.afterFirstPaint(() => calls++);
-  fixture.flush(fixture.frames);
-  fixture.flush(fixture.frames);
-  cancel();
-  fixture.flush(fixture.idle);
-  assert.equal(calls, 0);
-});
-
-for (const mobile of [false, true]) for (const refreshRate of [60, 90, 120, 144]) {
-  test(`3D render cap on ${mobile ? 'mobile' : 'desktop'} at ${refreshRate} Hz`, () => {
-    const file = source('src/components/hero/LaptopScene.ts');
-    const scheduler = file.slice(file.indexOf('  let rafId = 0;'), file.indexOf('\n  layout();', file.indexOf('  let rafId = 0;')));
-    let queued;
-    let draws = 0;
-    const api = execute(scheduler, {
-      isSmall: mobile, reducedMotion: false, disposed: false, scrollNeedsUpdate: false, lastFrame: -1,
-      document: { visibilityState: 'visible' }, performance: { now: () => 0 },
-      requestAnimationFrame(callback) { queued = callback; return 1; }, cancelAnimationFrame() { queued = null; },
-      renderFrame() { draws++; }
-    }, 'globalThis.qa = { start, stop, visible: () => { inViewport = true; } };');
-    api.visible(); api.start();
-    for (let frame = 1; frame <= refreshRate; frame++) queued(frame * 1000 / refreshRate);
-    assert.equal(draws, mobile ? 30 : 60);
-    api.stop();
-    assert.equal(queued, null);
-  });
-}
-
 for (const failure of ['start', 'update', 'animation']) {
   test('theme transition recovers from ' + failure + ' failure without a double toggle', async () => {
     const fixture = themeFixture(true);
@@ -291,39 +181,40 @@ for (const mode of ['success', 'denied', 'unavailable']) {
 }
 
 for (const reduced of [false, true]) {
-  test('journey keeps all steps readable and cleans up observers, reduced=' + reduced, () => {
+  test('process line reaches steps by scroll position and cleans up, reduced=' + reduced, () => {
     const env = environment();
+    const rect = (top, height = 100) => ({ top, height });
+    const list = env.element();
+    list.style = { props: {}, setProperty(k, v) { this.props[k] = v; } };
+    list.getBoundingClientRect = () => rect(listTop, 600);
+    let listTop = 400;
+    const steps = Array.from({ length: 6 }, (_, i) => { const step = env.element(); step.getBoundingClientRect = () => rect(listTop + i * 100); return step; });
+    steps[5].querySelector = () => ({ offsetHeight: 40, getBoundingClientRect: () => rect(listTop + 500, 40) });
     const root = env.element();
-    const steps = Array.from({length: 6}, () => env.element());
-    const stops = Array.from({length: 6}, () => env.element());
-    root.querySelectorAll = selector => selector === '[data-journey-step]' ? steps : stops;
+    root.querySelector = () => list;
+    root.querySelectorAll = () => steps;
     env.document.querySelector = () => root;
     const media = { ...eventTarget(), matches: reduced };
     env.window.matchMedia = () => media;
-    let notify, active = 0;
-    class Observer {
-      constructor(callback) { notify = callback; active++; }
-      observe() {} unobserve() {} disconnect() { active--; }
-    }
-    env.window.IntersectionObserver = Observer;
+    let scrollListeners = 0;
     const api = execute(astroScript('src/components/sections/Process.astro'), {
-      ...env, IntersectionObserver: Observer
-    }, 'globalThis.qa = { initProcess };');
-    api.initProcess();
-    if (!reduced) {
-      notify([{ isIntersecting: true, target: steps[3] }]);
-      assert.equal(steps[3].classList.contains('is-reached'), true);
-      assert.equal(steps[4].classList.contains('is-reached'), false);
-      notify([{ isIntersecting: true, target: steps[1] }]);
-      assert.equal(steps[3].classList.contains('is-reached'), true);
-    } else assert.equal(steps.every(step => step.classList.contains('is-reached')), true);
+      ...env, innerHeight: 1000,
+      addEventListener(type) { if (type === 'scroll') scrollListeners++; },
+      removeEventListener(type) { if (type === 'scroll') scrollListeners--; },
+      requestAnimationFrame: () => 1, cancelAnimationFrame() {}
+    }, 'globalThis.qa = { initFlow };');
+    api.initFlow();
+    // Head of the line sits at 60% of a 1000px viewport: 200px into a list that starts at 400.
+    if (reduced) assert.equal(steps.every(step => step.classList.contains('is-reached')), true);
+    else {
+      assert.equal(list.style.props['--p'], String(Math.min(1, Math.max(0, (600 - 400) / 600))));
+      assert.equal(steps.filter(step => step.classList.contains('is-reached')).length, 2);
+    }
     assert.equal(steps.every(step => !step.hidden && !step.inert), true);
-    api.initProcess();
-    assert.equal(active, reduced ? 0 : 1);
-    assert.equal(media.listeners.get('change').size, 1);
-    env.document.dispatchEvent({type: 'astro:before-swap'});
-    assert.equal(active, 0);
-    assert.equal(media.listeners.get('change').size, 0);
+    api.initFlow();
+    assert.equal(scrollListeners, 1);
+    env.document.dispatchEvent({ type: 'astro:before-swap' });
+    assert.equal(scrollListeners, 0);
   });
 }
 

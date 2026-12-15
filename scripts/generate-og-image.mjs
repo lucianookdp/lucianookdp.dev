@@ -5,8 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 // Share card (Open Graph / Twitter): the offer headline, the name and the
-// list of services on the left, the hero
-// laptop on the right. One file per locale so previews match the page's
+// list of services on the left, the animated hero mark (lk) on the right. One file per locale so previews match the page's
 // language. Colours mirror the dark theme in src/styles/global.css.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUTS = [
@@ -22,15 +21,13 @@ const COLOR_ACCENT_GLOW = '#3ddc8f';
 
 const loadFont = (relativePath) => readFile(path.join(ROOT, 'node_modules', relativePath));
 
-const [interRegular, interBold, displayBold, laptopPng, brandJson] = await Promise.all([
+const [interRegular, interBold, displayBold, brandJson] = await Promise.all([
   loadFont('@fontsource/inter/files/inter-latin-400-normal.woff'),
   loadFont('@fontsource/inter/files/inter-latin-700-normal.woff'),
   loadFont('@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-700-normal.woff'),
-  readFile(path.join(ROOT, 'scripts/assets/og-laptop.png')),
   readFile(path.join(ROOT, 'src/data/brand.json'), 'utf-8')
 ]);
 const brand = JSON.parse(brandJson);
-const laptopSrc = `data:image/png;base64,${laptopPng.toString('base64')}`;
 
 // The official horizontal lockup (symbol + name) from src/data/brand.json.
 function brandLockup(height) {
@@ -66,7 +63,7 @@ async function render(dict, outputPath) {
         display: 'flex',
         backgroundColor: COLOR_BG,
         backgroundImage:
-          'radial-gradient(circle at 85% 40%, rgba(34,181,115,0.22), transparent 42%), radial-gradient(circle at 0% 100%, rgba(31,74,58,0.5), transparent 45%)',
+          'radial-gradient(circle at 77% 50%, rgba(34,181,115,0.26), transparent 40%), radial-gradient(circle at 0% 100%, rgba(31,74,58,0.5), transparent 45%)',
         position: 'relative',
         fontFamily: 'Inter'
       },
@@ -129,12 +126,19 @@ async function render(dict, outputPath) {
           }
         },
         {
-          type: 'img',
+          type: 'svg',
           props: {
-            src: laptopSrc,
-            width: 640,
-            height: 538,
-            style: { position: 'absolute', right: '-40px', top: '60px' }
+            width: 340,
+            height: (340 * brand.symbol.height) / brand.symbol.width,
+            viewBox: `0 0 ${brand.symbol.width} ${brand.symbol.height}`,
+            style: { position: 'absolute', left: '750px', top: '175px' },
+            children: {
+              type: 'g',
+              props: {
+                fill: COLOR_ACCENT,
+                children: brand.symbol.paths.map((d) => ({ type: 'path', props: { d } }))
+              }
+            }
           }
         }
       ]
